@@ -1,6 +1,8 @@
 package me.nanorasmus.nanodev.hex_js.kubejs.customIotas;
 
+import at.petrak.hexcasting.api.casting.eval.CastingEnvironment;
 import at.petrak.hexcasting.api.casting.iota.Iota;
+import org.jetbrains.annotations.Nullable;
 import at.petrak.hexcasting.api.casting.iota.IotaType;
 import com.mojang.serialization.MapCodec;
 import dev.latvian.mods.rhino.util.HideFromJS;
@@ -76,7 +78,7 @@ public class CustomIota extends Iota {
     }
 
     @Override
-    public boolean isTruthy() {
+    public boolean isTruthy(@Nullable CastingEnvironment env) {
         return entry.isTruthy.apply(this);
     }
 

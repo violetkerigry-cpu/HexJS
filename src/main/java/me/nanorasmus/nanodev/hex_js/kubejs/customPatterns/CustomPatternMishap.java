@@ -4,6 +4,7 @@ import at.petrak.hexcasting.api.casting.eval.CastingEnvironment;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.api.casting.mishaps.Mishap;
 import at.petrak.hexcasting.api.pigment.FrozenPigment;
+import at.petrak.hexcasting.api.utils.TreeList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.DyeColor;
 import org.jetbrains.annotations.NotNull;
@@ -31,7 +32,7 @@ public class CustomPatternMishap extends Mishap {
     }
 
     @Override
-    public void execute(@NotNull CastingEnvironment env, @NotNull Mishap.Context context, @NotNull List<Iota> stack) {
-        // Ничего не делаем со стеком, только показываем сообщение
+    public @NotNull TreeList<Iota> execute(@NotNull CastingEnvironment env, @NotNull Mishap.Context context, @NotNull TreeList<Iota> stack) {
+        return stack;
     }
 }

@@ -10,6 +10,7 @@ import at.petrak.hexcasting.api.casting.eval.vm.SpellContinuation;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.api.casting.math.HexPattern;
 import at.petrak.hexcasting.api.casting.mishaps.Mishap;
+import at.petrak.hexcasting.api.utils.TreeList;
 import dev.latvian.mods.kubejs.event.EventResult;
 import dev.latvian.mods.kubejs.script.ScriptType;
 import me.nanorasmus.nanodev.hex_js.kubejs.HexKubeJSPlugin;
@@ -39,7 +40,7 @@ public class CustomPatternHolder implements Action {
         Iota ravenmind = null;
 
         CustomPatternCastedEvent event = new CustomPatternCastedEvent(
-                env.getCaster(),
+                env.getCastingEntity(),
                 pattern,
                 new ArrayList<>(image.getStack()),
                 ravenmind,
@@ -70,13 +71,13 @@ public class CustomPatternHolder implements Action {
         }
 
         CastingImage newImage = image.copy(
-                event.getStack(),
+                TreeList.from(event.getStack()),
                 image.getParenCount(),
                 image.getParenthesized(),
                 image.getEscapeNext(),
                 image.getSimulateNext(),
                 image.getOpsConsumed(),
-                image.getUserData()
+                image.getComponents()
         );
 
         return new OperationResult(newImage, sideEffects, continuation, new EvalSound(null,1));

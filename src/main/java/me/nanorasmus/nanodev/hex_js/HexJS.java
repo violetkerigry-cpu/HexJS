@@ -76,7 +76,7 @@ public class HexJS {
                         () -> new SpecialHandler.Factory<SpecialHandler>() {
                             @Override
                             public SpecialHandler tryMatch(HexPattern pattern, CastingEnvironment env) {
-                                String signature = pattern.anglesSignature();
+                                String signature = pattern.getSignature().toAnglesString();
 
                                 // Ищем в нашем реестре KubeJS
                                 CustomPatternHolder holder = CustomPatternRegistry.registry.get(signature);

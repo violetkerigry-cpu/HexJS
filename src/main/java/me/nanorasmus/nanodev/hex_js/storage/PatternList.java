@@ -79,7 +79,7 @@ public class PatternList {
     public boolean contains(HexPattern pattern) {
         boolean contains = false;
         for (String angleSignature : angleSignatureList) {
-            if (angleSignature.equals(pattern.anglesSignature())) {
+            if (angleSignature.equals(pattern.getSignature().toAnglesString())) {
                 contains = true;
                 break;
             }
@@ -94,7 +94,7 @@ public class PatternList {
     public boolean blocks(HexPattern pattern) {
         boolean isBlocked = isWhitelist;
         for (String angleSignature : angleSignatureList) {
-            if (angleSignature.equals(pattern.anglesSignature())) {
+            if (angleSignature.equals(pattern.getSignature().toAnglesString())) {
                 isBlocked = !isWhitelist;
                 break;
             }
@@ -112,8 +112,9 @@ public class PatternList {
 
 
     public HexPattern handleRedirects(HexPattern pattern) {
-        if (redirectList.containsKey(pattern.anglesSignature())) {
-            return new HexPattern(pattern.getStartDir(), redirectList.get(pattern.anglesSignature()));
+        String sig = pattern.getSignature().toAnglesString();
+        if (redirectListRaw.containsKey(sig)) {
+            return HexPattern.fromAngleString(redirectListRaw.get(sig), pattern.getOrientation());
         }
         return null;
     }

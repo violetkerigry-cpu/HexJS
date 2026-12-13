@@ -218,7 +218,7 @@ public class HexJSBindings {
             }
     )
     public ItemStack createCypher(List<String> spell, long media) {
-        return imbuePatternsFromAngles(HexItems.CYPHER, new ArrayList<>(spell), media);
+        return imbuePatternsFromAngles(HexItems.CYPHER.get(), new ArrayList<>(spell), media);
     }
 
     @Info(
@@ -229,7 +229,7 @@ public class HexJSBindings {
             }
     )
     public ItemStack createTrinket(List<String> spell, long media) {
-        return imbuePatternsFromAngles(HexItems.TRINKET, new ArrayList<>(spell), media);
+        return imbuePatternsFromAngles(HexItems.TRINKET.get(), new ArrayList<>(spell), media);
     }
 
     @Info(
@@ -240,14 +240,14 @@ public class HexJSBindings {
             }
     )
     public ItemStack createArtifact(List<String> spell, long media) {
-        return imbuePatternsFromAngles(HexItems.ARTIFACT, new ArrayList<>(spell), media);
+        return imbuePatternsFromAngles(HexItems.ARTIFACT.get(), new ArrayList<>(spell), media);
     }
 
     // -- Scrolls --
 
     /** Записывает в стек компоненты свитка (вместо NBT-тега). */
     private void applyScrollComponents(ItemStack scroll, String scrollID, HexDir startDir, String patternAngles) {
-        HexPattern pattern = new HexPattern(startDir, IotaHelper.anglesFromString(patternAngles));
+        HexPattern pattern = HexPattern.fromAngleString(patternAngles, startDir);
 
         scroll.set(HexDataComponents.PATTERN, pattern);
         if (scrollID != null) {
@@ -266,7 +266,7 @@ public class HexJSBindings {
             }
     )
     public ItemStack createSmallScroll(String scrollName, HexDir startDir, String patternAngles) {
-        ItemStack scroll = new ItemStack(HexItems.SCROLL_SMOL);
+        ItemStack scroll = new ItemStack(HexItems.SCROLL_SMOL.get());
 
         applyScrollComponents(scroll, null, startDir, patternAngles);
         scroll.set(DataComponents.CUSTOM_NAME, Component.literal(scrollName));
@@ -283,7 +283,7 @@ public class HexJSBindings {
             }
     )
     public ItemStack createMediumScroll(String scrollName, HexDir startDir, String patternAngles) {
-        ItemStack scroll = new ItemStack(HexItems.SCROLL_MEDIUM);
+        ItemStack scroll = new ItemStack(HexItems.SCROLL_MEDIUM.get());
 
         applyScrollComponents(scroll, null, startDir, patternAngles);
         scroll.set(DataComponents.CUSTOM_NAME, Component.literal(scrollName));
@@ -300,7 +300,7 @@ public class HexJSBindings {
             }
     )
     public ItemStack createLargeScroll(String scrollName, HexDir startDir, String patternAngles) {
-        ItemStack scroll = new ItemStack(HexItems.SCROLL_LARGE);
+        ItemStack scroll = new ItemStack(HexItems.SCROLL_LARGE.get());
 
         applyScrollComponents(scroll, null, startDir, patternAngles);
         scroll.set(DataComponents.CUSTOM_NAME, Component.literal(scrollName));
@@ -317,7 +317,7 @@ public class HexJSBindings {
             }
     )
     public ItemStack createAncientScroll(String scrollID, HexDir startDir, String patternAngles) {
-        ItemStack scroll = new ItemStack(HexItems.SCROLL_LARGE);
+        ItemStack scroll = new ItemStack(HexItems.SCROLL_LARGE.get());
 
         applyScrollComponents(scroll, scrollID, startDir, patternAngles);
 

@@ -2,13 +2,14 @@ package me.nanorasmus.nanodev.hex_js.helpers;
 
 
 
-import at.petrak.hexcasting.api.casting.SpellList;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.api.casting.iota.ListIota;
 import at.petrak.hexcasting.api.casting.iota.PatternIota;
 import at.petrak.hexcasting.api.casting.math.HexAngle;
 import at.petrak.hexcasting.api.casting.math.HexDir;
 import at.petrak.hexcasting.api.casting.math.HexPattern;
+import at.petrak.hexcasting.api.casting.math.HexSignature;
+import at.petrak.hexcasting.api.utils.TreeList;
 
 import java.util.ArrayList;
 
@@ -41,14 +42,11 @@ public class IotaHelper {
     }
 
     public static HexPattern patternFromString(String angles) {
-        return new HexPattern(HexDir.EAST, anglesFromString(angles));
+        return HexPattern.fromAngleString(angles, HexDir.EAST);
     }
 
     public static PatternIota patternIotaFromString(String angles) {
-        return new PatternIota(new HexPattern(
-                    HexDir.EAST,
-                    IotaHelper.anglesFromString(angles)
-        ));
+        return new PatternIota(HexPattern.fromAngleString(angles, HexDir.EAST));
     }
 
     public static ArrayList<Iota> patternIotasFromStrings(ArrayList<String> patternAngles) {
@@ -72,7 +70,9 @@ public class IotaHelper {
             return null;
         }
 
-        return new ListIota(list.getList().modifyAt(idx, it -> new SpellList.LPair(iota, it.getCdr())));
+        ArrayList<Iota> copy = new ArrayList<>(list.getList());
+        copy.set(idx, iota);
+        return new ListIota(TreeList.from(copy));
     }
 
 
@@ -85,6 +85,6 @@ public class IotaHelper {
         if (idx >= list.getList().size()) {
             return null;
         }
-        return list.getList().getAt(idx);
+        return list.getList().get(idx);
     }
 }

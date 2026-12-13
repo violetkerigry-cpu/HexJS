@@ -30,7 +30,7 @@ public class SpellPatternBlockerC2SMixin {
         PatternList playerPatternList = StorageManager.getPatternList(sender.getUUID());
         PatternList globalPatternList = StorageManager.getGlobalPatternList();
 
-        String signature = pattern.anglesSignature();
+        String signature = pattern.getSignature().toAnglesString();
 
         // Handle number literals
         if (signature.startsWith("aqaa")) {
@@ -57,9 +57,17 @@ public class SpellPatternBlockerC2SMixin {
             boolean isBookKeepers = true;
             int bookKeeperLength = 0;
 
-            ArrayList<HexDir> directions = new ArrayList<>(pattern.directions());
-            HexDir flatDir = pattern.getStartDir();
-            if (!pattern.getAngles().isEmpty() && pattern.getAngles().get(0) == HexAngle.LEFT_BACK) {
+            ArrayList<HexAngle> angles = new ArrayList<>();
+            pattern.getSignature().forEach(angles::add);
+            ArrayList<HexDir> directions = new ArrayList<>();
+            HexDir curDir = pattern.getOrientation();
+            directions.add(curDir);
+            for (HexAngle a : angles) {
+                curDir = curDir.rotatedBy(a);
+                directions.add(curDir);
+            }
+            HexDir flatDir = pattern.getOrientation();
+            if (!angles.isEmpty() && angles.get(0) == HexAngle.LEFT_BACK) {
                 flatDir = directions.get(0).rotatedBy(HexAngle.LEFT);
             }
 
